@@ -25,7 +25,10 @@ jobs:
             ~/.cargo
             C:\Users\runneradmin\.cargo
           key: ${{ matrix.targets.type }}-gyroflow-plugins-0
-
+      - name: Install unzip on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: choco install unzip --yes --no-progress
       - name: Prepare Vulkan SDK
         uses: humbletim/setup-vulkan-sdk@main
         with:
