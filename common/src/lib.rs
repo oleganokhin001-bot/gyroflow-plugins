@@ -2029,3 +2029,4 @@ mod tests {
         assert!(!original.matches_scaled(&Footage { size: (1920, 1080), duration_ms: 12_000.0, ..original }));
     }
 }
+// Trigger Windows build
