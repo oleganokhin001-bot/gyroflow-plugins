@@ -1132,7 +1132,7 @@ impl GyroflowPluginBaseInstance {
                             // The host shows the video turned by its rotation metadata, and so does the output by default.
                             // Set for unrotated videos too, a vertical video loaded before must not leave its rotation behind
                             let r = GyroflowPluginBase::input_rotation_from_metadata(md.rotation);
-                            params.set_f64(Params::InputRotation, r)?;
+                            params.set_f64(Params::InputRotation, 0.0)?;
                             stab.params.write().video_rotation = r;
                         }
                         if params.get_bool(Params::IncludeProjectData)? {
@@ -1200,7 +1200,7 @@ impl GyroflowPluginBaseInstance {
                     if let Ok(mut file) = filesystem::open_file(&url, false, false) {
                         let filesize = file.size;
                         if let Ok(video_md) = gyroflow_core::util::get_video_metadata(file.get_file(), filesize, &url) {
-                            params.set_f64(Params::InputRotation, GyroflowPluginBase::input_rotation_from_metadata(video_md.rotation))?;
+                            params.set_f64(Params::InputRotation, 0.0)?;
                         }
                     }
                 }
